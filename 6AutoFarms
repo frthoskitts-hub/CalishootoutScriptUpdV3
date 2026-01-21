@@ -1,0 +1,1258 @@
+-- Cali shootout made by tezi | Dollarware UI Hub
+-- ==================== FANCY THEME SELECTOR LOADER ====================
+local Themes = {
+    "cherry", "orange", "lemon", "lime", "raspberry",
+    "blueberry", "grape", "watermelon"
+}
+local SelectedTheme = "cherry"
+local TweenService = game:GetService("TweenService")
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "FancyThemeLoader"
+ScreenGui.Parent = game:GetService("CoreGui")
+ScreenGui.ResetOnSpawn = false
+ScreenGui.IgnoreGuiInset = true
+local Background = Instance.new("Frame")
+Background.Size = UDim2.new(1, 0, 1, 0)
+Background.BackgroundColor3 = Color3.fromRGB(15, 15, 25)
+Background.BorderSizePixel = 0
+Background.Parent = ScreenGui
+local UIGradient = Instance.new("UIGradient")
+UIGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(30, 20, 50)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 30, 60))
+}
+UIGradient.Rotation = 45
+UIGradient.Parent = Background
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 460, 0, 340)
+MainFrame.Position = UDim2.new(0.5, -230, 0.5, -170)
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+MainFrame.BorderSizePixel = 0
+MainFrame.BackgroundTransparency = 1
+MainFrame.Parent = ScreenGui
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 16)
+UICorner.Parent = MainFrame
+local UIGlow = Instance.new("ImageLabel")
+UIGlow.Size = UDim2.new(1.4, 0, 1.4, 0)
+UIGlow.Position = UDim2.new(-0.2, 0, -0.2, 0)
+UIGlow.BackgroundTransparency = 1
+UIGlow.Image = "rbxassetid://6014261993"
+UIGlow.ImageColor3 = Color3.fromRGB(100, 120, 255)
+UIGlow.ImageTransparency = 0.7
+UIGlow.ScaleType = Enum.ScaleType.Slice
+UIGlow.SliceCenter = Rect.new(49,49,450,450)
+UIGlow.Parent = MainFrame
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 60)
+Title.BackgroundTransparency = 1
+Title.Text = "Dollarware Theme Selector"
+Title.TextColor3 = Color3.fromRGB(230, 230, 255)
+Title.TextSize = 32
+Title.Font = Enum.Font.GothamBlack
+Title.TextStrokeTransparency = 0.8
+Title.TextStrokeColor3 = Color3.fromRGB(80, 100, 255)
+Title.Parent = MainFrame
+local Subtitle = Instance.new("TextLabel")
+Subtitle.Size = UDim2.new(1, 0, 0, 30)
+Subtitle.Position = UDim2.new(0, 0, 0, 60)
+Subtitle.BackgroundTransparency = 1
+Subtitle.Text = "Pick your vibe before loading"
+Subtitle.TextColor3 = Color3.fromRGB(170, 170, 200)
+Subtitle.TextSize = 18
+Subtitle.Font = Enum.Font.GothamSemibold
+Subtitle.Parent = MainFrame
+local Grid = Instance.new("UIGridLayout")
+Grid.CellSize = UDim2.new(0, 190, 0, 55)
+Grid.CellPadding = UDim2.new(0, 20, 0, 15)
+Grid.SortOrder = Enum.SortOrder.LayoutOrder
+Grid.Parent = MainFrame
+local selectedBtn = nil
+for i, theme in ipairs(Themes) do
+    local btn = Instance.new("TextButton")
+    btn.Name = theme
+    btn.BackgroundColor3 = Color3.fromRGB(40, 40, 55)
+    btn.BorderSizePixel = 0
+    btn.Text = theme:gsub("^%l", string.upper)
+    btn.TextColor3 = Color3.fromRGB(240, 240, 255)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 20
+    btn.LayoutOrder = i
+    btn.Parent = MainFrame
+  
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = btn
+  
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(90, 110, 255)
+    stroke.Thickness = 1.5
+    stroke.Transparency = 1
+    stroke.Parent = btn
+  
+    btn.MouseEnter:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.25), {BackgroundColor3 = Color3.fromRGB(60, 60, 80)}):Play()
+        TweenService:Create(stroke, TweenInfo.new(0.25), {Transparency = 0.3}):Play()
+    end)
+  
+    btn.MouseLeave:Connect(function()
+        TweenService:Create(btn, TweenInfo.new(0.25), {BackgroundColor3 = Color3.fromRGB(40, 40, 55)}):Play()
+        TweenService:Create(stroke, TweenInfo.new(0.25), {Transparency = 1}):Play()
+    end)
+  
+    btn.MouseButton1Click:Connect(function()
+        if selectedBtn then
+            selectedBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 55)
+            selectedBtn.UIStroke.Transparency = 1
+        end
+        selectedBtn = btn
+        btn.BackgroundColor3 = Color3.fromRGB(80, 120, 255)
+        btn.UIStroke.Transparency = 0
+        SelectedTheme = theme
+    end)
+end
+local LoadBtn = Instance.new("TextButton")
+LoadBtn.Size = UDim2.new(0, 240, 0, 65)
+LoadBtn.Position = UDim2.new(0.5, -120, 1, -100)
+LoadBtn.BackgroundColor3 = Color3.fromRGB(0, 180, 255)
+LoadBtn.BorderSizePixel = 0
+LoadBtn.Text = "LOAD HUB"
+LoadBtn.TextColor3 = Color3.new(1,1,1)
+LoadBtn.Font = Enum.Font.GothamBlack
+LoadBtn.TextSize = 26
+LoadBtn.Parent = MainFrame
+local LoadCorner = Instance.new("UICorner")
+LoadCorner.CornerRadius = UDim.new(0, 14)
+LoadCorner.Parent = LoadBtn
+local LoadStroke = Instance.new("UIStroke")
+LoadStroke.Color = Color3.fromRGB(100, 220, 255)
+LoadStroke.Thickness = 2
+LoadStroke.Transparency = 0.4
+LoadStroke.Parent = LoadBtn
+local Spinner = Instance.new("ImageLabel")
+Spinner.Size = UDim2.new(0, 40, 0, 40)
+Spinner.Position = UDim2.new(1, -60, 0.5, -20)
+Spinner.BackgroundTransparency = 1
+Spinner.Image = "rbxassetid://6034837795"
+Spinner.ImageColor3 = Color3.new(1,1,1)
+Spinner.Visible = false
+Spinner.Parent = LoadBtn
+local spinnerTween = TweenService:Create(Spinner, TweenInfo.new(1.2, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), {Rotation = 360})
+
+-- ==================== PERSISTENT "SET FOR LIFE" KEY SYSTEM ====================
+local keyFile = "dihslurper_verified.txt"
+local correctKey = "iHateUJuju"
+
+local function isAlreadyVerified()
+    if isfile and readfile and isfile(keyFile) then
+        local content = readfile(keyFile)
+        return content:find(tostring(game.Players.LocalPlayer.UserId)) ~= nil
+    end
+    return false
+end
+
+local function markAsVerified()
+    if writefile then
+        local userId = tostring(game.Players.LocalPlayer.UserId)
+        if isfile(keyFile) then
+            local existing = readfile(keyFile)
+            if not existing:find(userId) then
+                writefile(keyFile, existing .. "\n" .. userId)
+            end
+        else
+            writefile(keyFile, userId .. "\n")
+        end
+    end
+end
+
+LoadBtn.MouseButton1Click:Connect(function()
+    LoadBtn.Text = "LOADING..."
+    LoadBtn.Active = false
+    Spinner.Visible = true
+    spinnerTween:Play()
+  
+    task.delay(1, function()
+        ScreenGui:Destroy()
+
+        if isAlreadyVerified() then
+            -- Already verified once → straight to hub, no prompt
+            loadHubWithTheme(SelectedTheme)
+        else
+            -- Show prompt with key + suggestion
+            local gui = Instance.new("ScreenGui")
+            gui.Name = "KeyPromptGui"
+            gui.Parent = game.CoreGui
+
+            local frame = Instance.new("Frame")
+            frame.Size = UDim2.new(0, 380, 0, 260)
+            frame.Position = UDim2.new(0.5, -190, 0.5, -130)
+            frame.BackgroundColor3 = Color3.fromRGB(25, 25, 40)
+            frame.BorderSizePixel = 0
+            frame.Parent = gui
+
+            local corner = Instance.new("UICorner")
+            corner.CornerRadius = UDim.new(0, 14)
+            corner.Parent = frame
+
+            local title = Instance.new("TextLabel")
+            title.Size = UDim2.new(1, 0, 0, 50)
+            title.BackgroundTransparency = 1
+            title.Text = "Verification"
+            title.TextColor3 = Color3.fromRGB(180, 180, 255)
+            title.TextSize = 30
+            title.Font = Enum.Font.GothamBlack
+            title.Parent = frame
+
+            local text = Instance.new("TextLabel")
+            text.Size = UDim2.new(0.9, 0, 0, 80)
+            text.Position = UDim2.new(0.05, 0, 0.22, 0)
+            text.BackgroundTransparency = 1
+            text.Text = "Send me a friend request while you're at it\n\nEnter the key below to continue (one-time only)"
+            text.TextColor3 = Color3.fromRGB(220, 220, 220)
+            text.TextSize = 18
+            text.TextWrapped = true
+            text.Font = Enum.Font.Gotham
+            text.Parent = frame
+
+            local statusLabel = Instance.new("TextLabel")
+            statusLabel.Size = UDim2.new(0.9, 0, 0, 30)
+            statusLabel.Position = UDim2.new(0.05, 0, 0.55, 0)
+            statusLabel.BackgroundTransparency = 1
+            statusLabel.Text = ""
+            statusLabel.TextColor3 = Color3.fromRGB(255, 150, 150)
+            statusLabel.TextSize = 16
+            statusLabel.Font = Enum.Font.Gotham
+            statusLabel.Parent = frame
+
+            local copyOpenBtn = Instance.new("TextButton")
+            copyOpenBtn.Size = UDim2.new(0.9, 0, 0, 45)
+            copyOpenBtn.Position = UDim2.new(0.05, 0, 0.40, 0)
+            copyOpenBtn.BackgroundColor3 = Color3.fromRGB(0, 160, 255)
+            copyOpenBtn.Text = "Copy & Open Profile"
+            copyOpenBtn.TextColor3 = Color3.new(1,1,1)
+            copyOpenBtn.Font = Enum.Font.GothamBold
+            copyOpenBtn.TextSize = 20
+            copyOpenBtn.Parent = frame
+
+            local copyCorner = Instance.new("UICorner")
+            copyCorner.CornerRadius = UDim.new(0, 10)
+            copyCorner.Parent = copyOpenBtn
+
+            local inputBox = Instance.new("TextBox")
+            inputBox.Size = UDim2.new(0.72, 0, 0, 45)
+            inputBox.Position = UDim2.new(0.05, 0, 0.65, 0)
+            inputBox.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+            inputBox.TextColor3 = Color3.new(1,1,1)
+            inputBox.PlaceholderText = "Enter key here..."
+            inputBox.Text = ""
+            inputBox.Font = Enum.Font.Gotham
+            inputBox.TextSize = 18
+            inputBox.ClearTextOnFocus = false
+            inputBox.Parent = frame
+
+            local inputCorner = Instance.new("UICorner")
+            inputCorner.CornerRadius = UDim.new(0, 10)
+            inputCorner.Parent = inputBox
+
+            local submitBtn = Instance.new("TextButton")
+            submitBtn.Size = UDim2.new(0.18, 0, 0, 45)
+            submitBtn.Position = UDim2.new(0.77, 0, 0.65, 0)
+            submitBtn.BackgroundColor3 = Color3.fromRGB(80, 255, 120)
+            submitBtn.Text = "Submit"
+            submitBtn.TextColor3 = Color3.new(1,1,1)
+            submitBtn.Font = Enum.Font.GothamBold
+            submitBtn.TextSize = 18
+            submitBtn.Parent = frame
+
+            local submitCorner = Instance.new("UICorner")
+            submitCorner.CornerRadius = UDim.new(0, 10)
+            submitCorner.Parent = submitBtn
+
+            local profileLink = "https://www.roblox.com/users/10355493715/profile"
+
+            copyOpenBtn.MouseButton1Click:Connect(function()
+                if setclipboard then
+                    setclipboard(profileLink)
+                    statusLabel.Text = "Copied to clipboard!"
+                    statusLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
+                else
+                    statusLabel.Text = "Copy failed - copy manually"
+                    statusLabel.TextColor3 = Color3.fromRGB(255, 200, 100)
+                end
+                GuiService:OpenBrowserWindow(profileLink)
+                task.delay(3, function()
+                    if statusLabel.Text == "Copied to clipboard!" then
+                        statusLabel.Text = ""
+                    end
+                end)
+            end)
+
+            local function checkKey()
+                local entered = inputBox.Text:match("^%s*(.-)%s*$") or ""
+                if entered == correctKey then
+                    markAsVerified()  -- Save forever
+                    gui:Destroy()
+                    loadHubWithTheme(SelectedTheme)
+                else
+                    statusLabel.Text = "Wrong key! Try again."
+                    statusLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+                end
+            end
+
+            inputBox.FocusLost:Connect(function(enterPressed)
+                if enterPressed then checkKey() end
+            end)
+
+            submitBtn.MouseButton1Click:Connect(checkKey)
+        end
+    end)
+end)
+TweenService:Create(MainFrame, TweenInfo.new(0.7, Enum.EasingStyle.Quad), {BackgroundTransparency = 0}):Play()
+
+-- ==================== MAIN HUB FUNCTION ====================
+function loadHubWithTheme(chosenTheme)
+  
+    local uiLoader = loadstring(game:HttpGet('https://raw.githubusercontent.com/topitbopit/dollarware/main/library.lua'))
+    local ui = uiLoader({
+        rounding = false,
+        theme = chosenTheme,
+        smoothDragging = true
+    })
+    ui.autoDisableToggles = true
+    local window = ui.newWindow({
+        text = "Cali shootout made by tezi",
+        resize = true,
+        size = Vector2.new(580, 540),
+        position = nil
+    })
+    -- Services
+    local Players = game:GetService("Players")
+    local RunService = game:GetService("RunService")
+    local TweenService = game:GetService("TweenService")
+    local VirtualInputManager = game:GetService("VirtualInputManager")
+    local UserInputService = game:GetService("UserInputService")
+    local ProximityPromptService = game:GetService("ProximityPromptService")
+    local player = Players.LocalPlayer
+    -- Instant Teleport
+    local function instantTeleport(pos)
+        local char = player.Character
+        if char and char:FindFirstChild("HumanoidRootPart") then
+            char.HumanoidRootPart.CFrame = CFrame.new(pos)
+        end
+    end
+    -- Tween to position
+    local function tweenToPosition(pos)
+        local char = player.Character
+        if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+        local hrp = char.HumanoidRootPart
+        local tweenInfo = TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+        local tween = TweenService:Create(hrp, tweenInfo, {CFrame = CFrame.new(pos)})
+        tween:Play()
+        tween.Completed:Wait()
+    end
+    -- Instant Prompts Setup
+    local instantPromptsSetup = false
+    local function enableInstantPrompts()
+        if instantPromptsSetup then
+            ui.notify({title = "Instant Prompts", message = "Already enabled!", duration = 3})
+            return
+        end
+      
+        for _, prompt in workspace:GetDescendants() do
+            if prompt:IsA("ProximityPrompt") then
+                prompt.HoldDuration = 0
+                prompt.RequiresLineOfSight = false
+                prompt.MaxActivationDistance = 50
+            end
+        end
+      
+        workspace.DescendantAdded:Connect(function(obj)
+            if obj:IsA("ProximityPrompt") then
+                obj.HoldDuration = 0
+                obj.RequiresLineOfSight = false
+                obj.MaxActivationDistance = 50
+            end
+        end)
+      
+        ProximityPromptService.PromptButtonHoldBegan:Connect(function(prompt)
+            fireproximityprompt(prompt)
+        end)
+      
+        instantPromptsSetup = true
+        ui.notify({title = "Instant Prompts", message = "Enabled! (no hold, 50 studs, thru walls) 🔥", duration = 5})
+    end
+    -- ==================== FARMS ====================
+    local mopPositions = {
+        Vector3.new(-1659, 4, 40), Vector3.new(-1665, 4, 52), Vector3.new(-1657, 4, 57),
+        Vector3.new(-1650, 4, 52), Vector3.new(-1636, 4, 56), Vector3.new(-1637, 4, 47),
+        Vector3.new(-1632, 4, 38), Vector3.new(-1624, 4, 46)
+    }
+    local mopFarmEnabled = false
+    local currentMopIndex = 1
+    local function startMopFarm()
+        task.spawn(function()
+            while mopFarmEnabled do
+                tweenToPosition(mopPositions[currentMopIndex])
+                task.wait(1.2)
+                currentMopIndex = (currentMopIndex % #mopPositions) + 1
+            end
+        end)
+      
+        task.spawn(function()
+            while mopFarmEnabled do
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+            end
+        end)
+    end
+    local function stopMopFarm()
+        mopFarmEnabled = false
+        currentMopIndex = 1
+    end
+    local boxPositions = {
+        Vector3.new(-1940, 3, -47), Vector3.new(-1925, 3, -22)
+    }
+    local boxFarmEnabled = false
+    local currentBoxIndex = 1
+    local function startBoxFarm()
+        task.spawn(function()
+            while boxFarmEnabled do
+                tweenToPosition(boxPositions[currentBoxIndex])
+                task.wait(2.2)
+                currentBoxIndex = (currentBoxIndex % #boxPositions) + 1
+            end
+        end)
+      
+        task.spawn(function()
+            while boxFarmEnabled do
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game)
+                task.wait(0.05)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game)
+                task.wait(0.1)
+              
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+            end
+        end)
+    end
+    local function stopBoxFarm()
+        boxFarmEnabled = false
+        currentBoxIndex = 1
+    end
+    local leafPositions = {
+        Vector3.new(-1989, 3, 185), Vector3.new(-1986, 3, 186), Vector3.new(-1981, 3, 187),
+        Vector3.new(-1975, 3, 187), Vector3.new(-1971, 3, 187), Vector3.new(-1968, 3, 187),
+        Vector3.new(-2005, 3, 196)
+    }
+    local leafFarmEnabled = false
+    local currentLeafIndex = 1
+    local function startLeafFarm()
+        task.spawn(function()
+            while leafFarmEnabled do
+                tweenToPosition(leafPositions[currentLeafIndex])
+                task.wait(0.5)
+                currentLeafIndex = (currentLeafIndex % #leafPositions) + 1
+            end
+        end)
+      
+        task.spawn(function()
+            while leafFarmEnabled do
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.G, false, game)
+                task.wait(0.03)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.G, false, game)
+                task.wait(0.03)
+              
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game)
+                task.wait(0.05)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game)
+                task.wait(0.1)
+            end
+        end)
+    end
+    local function stopLeafFarm()
+        leafFarmEnabled = false
+        currentLeafIndex = 1
+    end
+    local garbagePositions = {
+        Vector3.new(-1385, 3, 25), Vector3.new(-1410, 3, 29)
+    }
+    local garbageFarmEnabled = false
+    local currentGarbageIndex = 1
+    local function startGarbageFarm()
+        task.spawn(function()
+            while garbageFarmEnabled do
+                tweenToPosition(garbagePositions[currentGarbageIndex])
+                task.wait(0.1)
+                currentGarbageIndex = (currentGarbageIndex % #garbagePositions) + 1
+            end
+        end)
+      
+        task.spawn(function()
+            while garbageFarmEnabled do
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game)
+                task.wait(0.05)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game)
+                task.wait(0.1)
+              
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+            end
+        end)
+    end
+    local function stopGarbageFarm()
+        garbageFarmEnabled = false
+        currentGarbageIndex = 1
+    end
+    -- Bank Auto Farm
+    local bankFarmEnabled = false
+    local function startBankFarm()
+        task.spawn(function()
+            while bankFarmEnabled do
+                instantTeleport(Vector3.new(-2455, 110, -218))
+              
+                local spamThread = task.spawn(function()
+                    while bankFarmEnabled do
+                        VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                        task.wait(0.025)
+                        VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+                        task.wait(0.025)
+                    end
+                end)
+              
+                task.wait(0.5)
+                if not bankFarmEnabled then break end
+                instantTeleport(Vector3.new(-2451, 110, -218))
+              
+                task.wait(0.1)
+                if not bankFarmEnabled then break end
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game)
+                task.wait(0.03)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game)
+              
+                task.wait(1)
+                if not bankFarmEnabled then break end
+                instantTeleport(Vector3.new(-2360, 4, 131))
+              
+                task.wait(2)
+              
+                task.cancel(spamThread)
+            end
+        end)
+    end
+    local function stopBankFarm()
+        bankFarmEnabled = false
+    end
+    -- General Auto Farm
+    local generalFarmEnabled = false
+
+    local generalFarmSequence = {
+        {pos = Vector3.new(-1884, 3, -78)},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 2},
+        {spamF = 1.5},
+
+        {pos = Vector3.new(-1896, 3, 6)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 4},
+
+        {pos = Vector3.new(-1907, 3, 72)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 2},
+        {spamF = 1.5},
+
+        {pos = Vector3.new(-1872, 3, 123)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 3},
+
+        {pos = Vector3.new(-1736, 3, -231)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 3},
+
+        {pos = Vector3.new(-1790, 4, -150)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 1.5},
+        {spamF = 1.5},
+
+        {pos = Vector3.new(-1793, 4, -71)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 1.5},
+        {spamF = 1.5},
+
+        {pos = Vector3.new(-1524, 3, -323)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 0.5},
+
+        {pos = Vector3.new(-1795, 4, -86)},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game) end },
+        {wait = 3.5},
+
+        {pos = Vector3.new(-2022, 3, -188)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 4},
+
+        {pos = Vector3.new(-1551, 3, -268)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 4},
+
+        {pos = Vector3.new(-1509, 3, -243)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 4},
+
+        {pos = Vector3.new(-1523, 3, -323)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 1},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game) end },
+
+        {pos = Vector3.new(-1534, 3, -412)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.F, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.F, false, game) end },
+        {wait = 4},
+
+        {pos = Vector3.new(-2506, 3, 82)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 4},
+
+        {pos = Vector3.new(-2171, 3, 100)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 4},
+
+        {pos = Vector3.new(-1503, 3, 213)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 4},
+
+        {pos = Vector3.new(-1785, 3, -175)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 1},
+
+        {pos = Vector3.new(-1657, 3, 203)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 1},
+
+        {pos = Vector3.new(-1393, 3, 90)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 1},
+
+        {pos = Vector3.new(-2022, 3, 261)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 1},
+
+        {pos = Vector3.new(-1524, 3, -323)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game) end },
+        {wait = 1},
+
+        {pos = Vector3.new(-2445, 5, -109)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.F, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.F, false, game) end },
+        {wait = 5},
+
+        {pos = Vector3.new(-1525, 3, -323)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game) end },
+        {wait = 1},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Two, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Two, false, game) end },
+
+        {pos = Vector3.new(-2051, 3, -309)},
+        {wait = 0.5},
+        {action = function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.F, false, game) task.wait(0.025) VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.F, false, game) end },
+    }
+
+    local function startGeneralFarm()
+        task.spawn(function()
+            while generalFarmEnabled do
+                for _, step in ipairs(generalFarmSequence) do
+                    if not generalFarmEnabled then return end
+
+                    if step.pos then
+                        instantTeleport(step.pos)
+                    end
+
+                    if step.action then
+                        step.action()
+                    end
+
+                    if step.spamF then
+                        local endTime = tick() + step.spamF
+                        while tick() < endTime and generalFarmEnabled do
+                            VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.F, false, game)
+                            task.wait(0.025)
+                            VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.F, false, game)
+                            task.wait(0.025)
+                        end
+                    end
+
+                    if step.wait then
+                        task.wait(step.wait)
+                    end
+                end
+            end
+        end)
+    end
+
+    local function stopGeneralFarm()
+        generalFarmEnabled = false
+    end
+    -- ==================== COMBAT FEATURES ====================
+    local hitboxExpanderEnabled = false
+    local hitboxSize = 10
+    local originalSizes = {}
+    local function updateHitboxes()
+        if not hitboxExpanderEnabled then return end
+       
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= player and plr.Character and plr.Character:FindFirstChild("Head") then
+                local head = plr.Character.Head
+               
+                if not originalSizes[plr] then
+                    originalSizes[plr] = head.Size
+                end
+               
+                head.Size = Vector3.new(hitboxSize, hitboxSize, hitboxSize)
+                head.Transparency = 0.7
+                head.CanCollide = false
+            end
+        end
+    end
+    local function disableHitboxes()
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= player and plr.Character and plr.Character:FindFirstChild("Head") then
+                local head = plr.Character.Head
+                if originalSizes[plr] then
+                    head.Size = originalSizes[plr]
+                    head.Transparency = 0
+                    head.CanCollide = true
+                end
+            end
+        end
+        originalSizes = {}
+    end
+    RunService.Heartbeat:Connect(function()
+        if hitboxExpanderEnabled then
+            updateHitboxes()
+        end
+    end)
+    Players.PlayerRemoving:Connect(function(plr)
+        if originalSizes[plr] then
+            originalSizes[plr] = nil
+        end
+    end)
+    local silentAimEnabled = false
+    local function getClosestPlayer()
+        local closest = nil
+        local closestDist = math.huge
+        local char = player.Character
+        if not char or not char:FindFirstChild("HumanoidRootPart") then return nil end
+        local myPos = char.HumanoidRootPart.Position
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= player and plr.Character and plr.Character:FindFirstChild("Head") and plr.Character:FindFirstChild("Humanoid") and plr.Character.Humanoid.Health > 0 then
+                local dist = (plr.Character.Head.Position - myPos).Magnitude
+                if dist < closestDist then
+                    closestDist = dist
+                    closest = plr.Character.Head
+                end
+            end
+        end
+        return closest
+    end
+    RunService.RenderStepped:Connect(function()
+        if not silentAimEnabled then return end
+        local targetHead = getClosestPlayer()
+        if targetHead then
+            -- print("Silent aiming at:", targetHead.Parent.Name)
+        end
+    end)
+    local function bringEveryone()
+        local char = player.Character
+        if not char or not char:FindFirstChild("HumanoidRootPart") then
+            ui.notify({title = "Bring Everyone", message = "You need a character!", duration = 3})
+            return
+        end
+        local myPos = char.HumanoidRootPart.Position
+        local radius = 8
+        local count = 0
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+                count = count + 1
+                local angle = (count - 1) * (2 * math.pi / 12)
+                local offset = Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
+                local newPos = myPos + offset
+                plr.Character.HumanoidRootPart.CFrame = CFrame.new(newPos)
+            end
+        end
+        ui.notify({title = "Bring Everyone", message = "Teleported " .. count .. " players into a circle!", duration = 5})
+    end
+    -- ==================== TABS ====================
+    local autoFarmsMenu = window:addMenu({text = 'Auto Farms'})
+    local afSection = autoFarmsMenu:addSection({
+        text = 'Available Farms',
+        side = 'left',
+        showMinButton = true
+    })
+    afSection:addToggle({
+        text = 'General auto farm',
+        state = false
+    }):bindToEvent('onToggle', function(state)
+        generalFarmEnabled = state
+        if state then
+            startGeneralFarm()
+            ui.notify({title="General Farm", message="Started – looping route 🔥", duration=5})
+        else
+            stopGeneralFarm()
+            ui.notify({title="General Farm", message="Stopped", duration=3})
+        end
+    end)
+    afSection:addToggle({
+        text = 'Auto Farm Mop Job',
+        state = false
+    }):bindToEvent('onToggle', function(state)
+        mopFarmEnabled = state
+        if state then startMopFarm() ui.notify({title="Mop", message="Started 🔥", duration=4})
+        else stopMopFarm() ui.notify({title="Mop", message="Stopped", duration=3}) end
+    end)
+    afSection:addToggle({
+        text = 'Auto Farm Box Job',
+        state = false
+    }):bindToEvent('onToggle', function(state)
+        boxFarmEnabled = state
+        if state then startBoxFarm() ui.notify({title="Box", message="Started 🔥", duration=4})
+        else stopBoxFarm() ui.notify({title="Box", message="Stopped", duration=3}) end
+    end)
+    afSection:addToggle({
+        text = 'Farm Leafs',
+        state = false
+    }):bindToEvent('onToggle', function(state)
+        leafFarmEnabled = state
+        if state then startLeafFarm() ui.notify({title="Leafs", message="Started 🍃", duration=4})
+        else stopLeafFarm() ui.notify({title="Leafs", message="Stopped", duration=3}) end
+    end)
+    afSection:addToggle({
+        text = 'Garbage Auto Farm',
+        state = false
+    }):bindToEvent('onToggle', function(state)
+        garbageFarmEnabled = state
+        if state then startGarbageFarm() ui.notify({title="Garbage", message="Started 🗑️⚡", duration=4})
+        else stopGarbageFarm() ui.notify({title="Garbage", message="Stopped", duration=3}) end
+    end)
+    afSection:addToggle({
+        text = 'Bank Auto Farm',
+        state = false
+    }):bindToEvent('onToggle', function(state)
+        bankFarmEnabled = state
+        if state then
+            startBankFarm()
+            ui.notify({title = "Bank Auto Farm", message = "Started! TP → E spam → Equip 2 → Final spot", duration = 5})
+        else
+            stopBankFarm()
+            ui.notify({title = "Bank Auto Farm", message = "Stopped", duration = 3})
+        end
+    end)
+    afSection:addLabel({text = 'All farms can run together for max cash!'})
+    -- Teleports, Sell, Buy, More, Settings tabs remain exactly as in your original
+    local teleportsMenu = window:addMenu({text = 'Teleports'})
+    local tpSection = teleportsMenu:addSection({
+        text = 'Quick Locations',
+        side = 'left',
+        showMinButton = true
+    })
+    local tpButtons = {
+        {"Night Club", Vector3.new(-1170, -13, -116), "🎉"},
+        {"Black Dealer", Vector3.new(-1538, 3, -319), "💀"},
+        {"Diamond Resort Casino", Vector3.new(-2352, -25, -727), "💎🎰"},
+        {"Bank", Vector3.new(-2368, 4, 116), "🏦"},
+        {"Bank Safe", Vector3.new(-2328, 4, 132), "🔒💰"},
+        {"Gold Depository", Vector3.new(-1647, 12, -825), "🪙💰"},
+        {"Gunshop 2", Vector3.new(-1853, 4, -756), "🔫"},
+        {"Gunstore Main", Vector3.new(-1647, 4, -83), "🛡️🔫"},
+        {"Gold Depository Vault", Vector3.new(-1617, -25, -842), "🏦🪙"},
+        {"Car Dealer", Vector3.new(-1414, 3, -130), "🚗"},
+        {"Jack Hardware", Vector3.new(-1928, 3, -876), "🔧"},
+        {"Pawn Shop", Vector3.new(-1332, 3, 87), "💎"},
+        {"PD (Police Dept)", Vector3.new(-2458, 3, 580), "👮"},
+        {"Car Upgrades", Vector3.new(-2096, 17, -437), "🛠️🚗"},
+        {"Fake Scanner", Vector3.new(-2453, 110, -224), "📡"},
+    }
+    for _, data in ipairs(tpButtons) do
+        tpSection:addButton({
+            text = data[1],
+            style = 'large'
+        }, function()
+            instantTeleport(data[2])
+            ui.notify({title = data[1], message = "Teleported! " .. data[3], duration = 3.5})
+        end)
+    end
+    local sellMenu = window:addMenu({text = 'Sell'})
+    local sellSection = sellMenu:addSection({
+        text = 'Sell Loot Locations (Instant TP)',
+        side = 'left',
+        showMinButton = true
+    })
+    local sellSpots = {
+        {"Sell Gold Depository Loot", Vector3.new(-1782, 3, -803), "💰🪙"},
+        {"Sell Bank Loot", Vector3.new(-2369, 3, -21), "🏦💵"},
+        {"Sell Nightclub Loot", Vector3.new(-1306, 3, -190), "🎉🍾"},
+        {"Sell Casino Loot", Vector3.new(-2608, 3, -492), "💎🎰"},
+    }
+    for _, data in ipairs(sellSpots) do
+        sellSection:addButton({
+            text = data[1],
+            style = 'large'
+        }, function()
+            instantTeleport(data[2])
+            ui.notify({title = data[1], message = "Teleported to sell spot! " .. data[3], duration = 3.5})
+        end)
+    end
+    sellSection:addLabel({text = 'Instant TP to each loot sell location'})
+    local buyMenu = window:addMenu({text = 'Buy'})
+    local buySection = buyMenu:addSection({
+        text = 'Quick Buy Locations (TP → Spam E → Back)',
+        side = 'left',
+        showMinButton = true
+    })
+    buySection:addButton({
+        text = 'Buy LMG',
+        style = 'large'
+    }, function()
+        local previousPos = player.Character and player.Character:FindFirstChild("HumanoidRootPart") and player.Character.HumanoidRootPart.CFrame
+      
+        instantTeleport(Vector3.new(-2395, 110, -236))
+      
+        task.spawn(function()
+            for i = 1, 8 do
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+            end
+        end)
+      
+        task.delay(0.35, function()
+            if previousPos then
+                instantTeleport(previousPos.Position)
+                ui.notify({title = "Buy LMG", message = "Attempted purchase • Returned", duration = 3})
+            end
+        end)
+    end)
+    buySection:addButton({
+        text = 'Buy DRACO',
+        style = 'large'
+    }, function()
+        local previousPos = player.Character and player.Character:FindFirstChild("HumanoidRootPart") and player.Character.HumanoidRootPart.CFrame
+      
+        instantTeleport(Vector3.new(-2399, 110, -235))
+      
+        task.spawn(function()
+            for i = 1, 8 do
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+            end
+        end)
+      
+        task.delay(0.35, function()
+            if previousPos then
+                instantTeleport(previousPos.Position)
+                ui.notify({title = "Buy DRACO", message = "Attempted purchase • Returned", duration = 3})
+            end
+        end)
+    end)
+    buySection:addButton({
+        text = 'Buy GLOCK 17',
+        style = 'large'
+    }, function()
+        local previousPos = player.Character and player.Character:FindFirstChild("HumanoidRootPart") and player.Character.HumanoidRootPart.CFrame
+      
+        instantTeleport(Vector3.new(-2405, 110, -236))
+      
+        task.spawn(function()
+            for i = 1, 8 do
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+                task.wait(0.03)
+            end
+        end)
+      
+        task.delay(0.35, function()
+            if previousPos then
+                instantTeleport(previousPos.Position)
+                ui.notify({title = "Buy GLOCK 17", message = "Attempted purchase • Returned", duration = 3})
+            end
+        end)
+    end)
+    buySection:addLabel({text = 'TP → Spam E ~0.25s → Back to position'})
+    local moreMenu = window:addMenu({text = 'More'})
+    local cheatSection = moreMenu:addSection({
+        text = 'Cheats (0.12% ban chance if used)',
+        side = 'left',
+        showMinButton = true
+    })
+    local walkspeed = 16
+    cheatSection:addSlider({
+        text = 'Walk Speed',
+        min = 16,
+        max = 200,
+        step = 1,
+        val = 16
+    }, function(value)
+        walkspeed = value
+        if player.Character and player.Character:FindFirstChild("Humanoid") then
+            player.Character.Humanoid.WalkSpeed = value
+        end
+    end)
+    player.CharacterAdded:Connect(function(newChar)
+        task.wait(0.5)
+        if newChar:FindFirstChild("Humanoid") then
+            newChar.Humanoid.WalkSpeed = walkspeed
+        end
+    end)
+    local flyEnabled = false
+    local flySpeed = 50
+    local bodyGyro, bodyVelocity
+    local currentVelocity = Vector3.new()
+    local function updateFly()
+        if not flyEnabled then return end
+        local char = player.Character
+        if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+        local hrp = char.HumanoidRootPart
+        local cam = workspace.CurrentCamera
+      
+        local moveDir = Vector3.new()
+        if UserInputService:IsKeyDown(Enum.KeyCode.W) then moveDir += cam.CFrame.LookVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.S) then moveDir -= cam.CFrame.LookVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.A) then moveDir -= cam.CFrame.RightVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.D) then moveDir += cam.CFrame.RightVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.Space) then moveDir += Vector3.new(0,1,0) end
+        if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then moveDir -= Vector3.new(0,1,0) end
+      
+        if moveDir.Magnitude > 0 then moveDir = moveDir.Unit end
+      
+        currentVelocity = currentVelocity:Lerp(moveDir * flySpeed, 0.15)
+      
+        if bodyVelocity then bodyVelocity.Velocity = currentVelocity end
+        if bodyGyro then bodyGyro.CFrame = cam.CFrame end
+    end
+    local function startFly()
+        local char = player.Character
+        if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+        local hrp = char.HumanoidRootPart
+      
+        bodyGyro = Instance.new("BodyGyro")
+        bodyGyro.P = 15000
+        bodyGyro.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
+        bodyGyro.CFrame = hrp.CFrame
+        bodyGyro.Parent = hrp
+      
+        bodyVelocity = Instance.new("BodyVelocity")
+        bodyVelocity.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+        bodyVelocity.Velocity = Vector3.new()
+        bodyVelocity.Parent = hrp
+      
+        flyEnabled = true
+        currentVelocity = Vector3.new()
+        RunService:BindToRenderStep("SmoothFly", Enum.RenderPriority.Camera.Value + 1, updateFly)
+    end
+    local function stopFly()
+        flyEnabled = false
+        RunService:UnbindFromRenderStep("SmoothFly")
+        if bodyGyro then bodyGyro:Destroy() end
+        if bodyVelocity then bodyVelocity:Destroy() end
+    end
+    local flyToggle = cheatSection:addToggle({
+        text = 'Fly (toggle with RightShift)',
+        state = false
+    })
+    flyToggle:bindToEvent('onToggle', function(state)
+        if state then startFly() else stopFly() end
+    end)
+    cheatSection:addSlider({
+        text = 'Fly Speed',
+        min = 20,
+        max = 300,
+        step = 5,
+        val = 50
+    }, function(value)
+        flySpeed = value
+    end)
+    local vehicleFlyEnabled = false
+    local vehicleFlySpeed = 60
+    local vehBodyGyro, vehBodyVelocity
+    local vehCurrentVelocity = Vector3.new()
+    local function updateVehicleFly()
+        if not vehicleFlyEnabled then return end
+        local char = player.Character
+        if not char then return end
+        local humanoid = char:FindFirstChild("Humanoid")
+        if not humanoid or not humanoid.SeatPart then return end
+        local seat = humanoid.SeatPart
+        local rootPart = seat.Parent.PrimaryPart or seat.Parent:FindFirstChildWhichIsA("BasePart")
+        if not rootPart then return end
+      
+        local cam = workspace.CurrentCamera
+        local moveDir = Vector3.new()
+        if UserInputService:IsKeyDown(Enum.KeyCode.W) then moveDir += cam.CFrame.LookVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.S) then moveDir -= cam.CFrame.LookVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.A) then moveDir -= cam.CFrame.RightVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.D) then moveDir += cam.CFrame.RightVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.Space) then moveDir += Vector3.new(0,1,0) end
+        if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then moveDir -= Vector3.new(0,1,0) end
+      
+        if moveDir.Magnitude > 0 then moveDir = moveDir.Unit end
+      
+        vehCurrentVelocity = vehCurrentVelocity:Lerp(moveDir * vehicleFlySpeed, 0.12)
+      
+        if vehBodyVelocity then vehBodyVelocity.Velocity = vehCurrentVelocity end
+        if vehBodyGyro then vehBodyGyro.CFrame = cam.CFrame end
+    end
+    local function startVehicleFly()
+        local char = player.Character
+        if not char then return end
+        local humanoid = char:FindFirstChild("Humanoid")
+        if not humanoid or not humanoid.SeatPart then
+            ui.notify({title = "Vehicle Fly", message = "Sit in a vehicle first!", duration = 4})
+            return
+        end
+        local seat = humanoid.SeatPart
+        local rootPart = seat.Parent.PrimaryPart or seat.Parent:FindFirstChildWhichIsA("BasePart")
+        if not rootPart then return end
+      
+        vehBodyGyro = Instance.new("BodyGyro")
+        vehBodyGyro.P = 15000
+        vehBodyGyro.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
+        vehBodyGyro.CFrame = rootPart.CFrame
+        vehBodyGyro.Parent = rootPart
+      
+        vehBodyVelocity = Instance.new("BodyVelocity")
+        vehBodyVelocity.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+        vehBodyVelocity.Velocity = Vector3.new()
+        vehBodyVelocity.Parent = rootPart
+      
+        vehicleFlyEnabled = true
+        vehCurrentVelocity = Vector3.new()
+        RunService:BindToRenderStep("VehicleSmoothFly", Enum.RenderPriority.Camera.Value + 1, updateVehicleFly)
+    end
+    local function stopVehicleFly()
+        vehicleFlyEnabled = false
+        RunService:UnbindFromRenderStep("VehicleSmoothFly")
+        if vehBodyGyro then vehBodyGyro:Destroy() end
+        if vehBodyVelocity then vehBodyVelocity:Destroy() end
+    end
+    local vehicleFlyToggle = cheatSection:addToggle({
+        text = 'Vehicle Fly (toggle with RightCtrl)',
+        state = false
+    })
+    vehicleFlyToggle:bindToEvent('onToggle', function(state)
+        if state then startVehicleFly() else stopVehicleFly() end
+    end)
+    cheatSection:addSlider({
+        text = 'Vehicle Fly Speed',
+        min = 30,
+        max = 400,
+        step = 10,
+        val = 60
+    }, function(value)
+        vehicleFlySpeed = value
+    end)
+    local noclipEnabled = false
+    local noclipConnection
+    local function toggleNoclip(state)
+        noclipEnabled = state
+        if state then
+            ui.notify({title = "Noclip", message = "Enabled", duration = 3})
+            noclipConnection = RunService.Stepped:Connect(function()
+                if not noclipEnabled then return end
+                local char = player.Character
+                if not char then return end
+                for _, part in ipairs(char:GetDescendants()) do
+                    if part:IsA("BasePart") and part.CanCollide then
+                        part.CanCollide = false
+                    end
+                end
+            end)
+        else
+            ui.notify({title = "Noclip", message = "Disabled", duration = 3})
+            if noclipConnection then noclipConnection:Disconnect() noclipConnection = nil end
+        end
+    end
+    cheatSection:addToggle({
+        text = 'Noclip',
+        state = false
+    }):bindToEvent('onToggle', toggleNoclip)
+    cheatSection:addLabel({text = '0.12% ban chance if used'})
+    UserInputService.InputBegan:Connect(function(input, gameProcessed)
+        if gameProcessed then return end
+        if input.KeyCode == Enum.KeyCode.RightShift then
+            flyToggle:setState(not flyToggle:getState())
+        elseif input.KeyCode == Enum.KeyCode.RightControl then
+            vehicleFlyToggle:setState(not vehicleFlyToggle:getState())
+        end
+    end)
+    local extraSection = moreMenu:addSection({
+        text = 'Other',
+        side = 'right',
+        showMinButton = true
+    })
+    extraSection:addButton({
+        text = 'Enable Instant Prompts',
+        style = 'large'
+    }, enableInstantPrompts)
+    local spamEEnabled = false
+    local spamEConnection = nil
+    extraSection:addButton({
+        text = 'Spam E',
+        style = 'large'
+    }, function()
+        spamEEnabled = not spamEEnabled
+       
+        if spamEEnabled then
+            ui.notify({title = "Spam E", message = "Started! (very fast E spam)", duration = 4})
+           
+            spamEConnection = RunService.Heartbeat:Connect(function()
+                if not spamEEnabled then return end
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                task.wait(0.015)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+                task.wait(0.015)
+            end)
+        else
+            ui.notify({title = "Spam E", message = "Stopped", duration = 3})
+            if spamEConnection then
+                spamEConnection:Disconnect()
+                spamEConnection = nil
+            end
+        end
+    end)
+    local settingsMenu = window:addMenu({text = 'Settings'})
+    settingsMenu:addSection({
+        text = 'Info',
+        side = 'left'
+    }):addLabel({
+        text = "Press INSERT to toggle GUI\nRightShift = Fly toggle\nRightControl = Vehicle Fly toggle\nTheme: " .. chosenTheme .. "\nCali shootout made by tezi"
+    })
+    print("🟢 Cali shootout made by tezi - Hub loaded")
+end
